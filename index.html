@@ -490,7 +490,15 @@
   </div>
   <div class="step">3 · Musik joget &amp; Mode Live</div>
   <label>Musik joget dari galeri HP (boleh kosong, bawaan 10 trek random)</label>
-  <input type="file" id="musicFile" accept="audio/*">
+  <input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav">
+  <div class="row">
+    <button id="btnBgm" type="button">⏯ Putar / Stop Lagu</button>
+    <button id="btnBgmDel" type="button">🗑 Hapus Lagu</button>
+  </div>
+  <label>Volume musik: <b id="volMusikTxt">60%</b></label>
+  <input type="range" id="volMusik" min="0" max="100" value="60" style="width:100%">
+  <label>Volume suara dukun: <b id="volSuaraTxt">100%</b></label>
+  <input type="range" id="volSuara" min="0" max="100" value="100" style="width:100%">
   <div class="row">
     <button id="btnTesMusik" type="button">🎵 Tes Musik Joget 5 Detik</button>
     <button class="gold" id="btnLive2" type="button">▶ Mode Live</button>
@@ -8393,7 +8401,7 @@ window.HEAD_SPRITES = {
     if (useVoice) { u.voice = useVoice; ttsVoiceName = useVoice.name || ttsVoiceName; }
     u.pitch = profile.pitch;
     u.rate = profile.rate;
-    u.volume = 1;
+    u.volume = typeof window.DK_VOL_SUARA === "number" ? window.DK_VOL_SUARA : 1;
     var mine = mine0;
     u.onstart = function () {
       if (talk !== mine) return;
@@ -8738,8 +8746,8 @@ window.HEAD_SPRITES = {
     { t: 13.2, p: [4.45, 2.38, 1.6],   yaw: -2.39, lift: 1, mode: "walk" },
     { t: 14.4, p: [3.35, 2.8, 0.65],   yaw: -1.57, lift: 0, mode: "sitSeat" },
     { t: 19.0, p: [3.35, 2.8, 0.65],   yaw: -1.57, lift: 0, mode: "stand" },
-    { t: 20.2, p: [3.35, 2.8, 0.65],   yaw: -2.39, lift: 1, mode: "walk" },
-    { t: 21.2, p: [5.4, 2.38, 2.8],    yaw: 0.67,  lift: 1, mode: "walk" },
+    { t: 20.2, p: [3.35, 2.8, 0.65],   yaw: 0.76, lift: 1, mode: "walk" },
+    { t: 21.2, p: [5.4, 2.38, 2.8],    yaw: 0.76,  lift: 1, mode: "walk" },
     { t: 22.0, p: [6.45, 2.38, 3.95],  yaw: 0.74,  lift: 1, mode: "stand" },
     { t: 22.3, p: [6.45, 2.38, 3.95],  yaw: 0,     lift: 1, mode: "stairs" },
     { t: 24.6, p: [6.45, 0, 8.45],     yaw: 0,     lift: 1, mode: "walk" },
@@ -9336,18 +9344,20 @@ window.HEAD_SPRITES = {
     "baris-dukun":"Baris Ikut Nenek!", "dangdut":"Dangdutan!", "saweran":"Saweran Naik Meja Megang Radio!",
     "ojol-radio":"Ojol Bawa Radio!", "poco-poco":"Poco-Poco!", "robot":"Joget Robot!",
     "satpam":"Satpam Ikut Joget!", "angkat-kursi":"Angkat Kursi!", "dukun-atas-meja":"Nenek di Atas Meja!" };
-  var dkDanceAudio = null;
+  var dkDanceAudio = null, dkVolMusik = 0.6;
   function dkPlayDanceMusic(seconds) {
     try {
       if (!dkDanceAudio) { dkDanceAudio = new Audio(); dkDanceAudio.preload = "auto"; }
-      var src = DK.galleryMusic;
+      /* lagu galeri sudah punya pemutar sendiri yang looping */
+      if (DK.galleryMusic) { dkBgmPlay(); return true; }
+      var src = null;
       if (!src && window.JOGET_MUSIK && window.JOGET_MUSIK.length) {
         var idx = Math.floor(Math.random() * window.JOGET_MUSIK.length);
         if (idx === DK.lastTrack) idx = (idx + 1) % window.JOGET_MUSIK.length;
         DK.lastTrack = idx; src = window.JOGET_MUSIK[idx];
       }
       if (!src) return false;
-      dkDanceAudio.src = src; dkDanceAudio.volume = 1; dkDanceAudio.loop = true;
+      dkDanceAudio.src = src; dkDanceAudio.volume = dkVolMusik; dkDanceAudio.loop = true;
       var pr = dkDanceAudio.play();
       if (pr && pr.catch) pr.catch(function () {});
       if (seconds) setTimeout(function () {
@@ -10801,13 +10811,78 @@ window.HEAD_SPRITES = {
     if (dkPlayDanceMusic(5)) dkAiStatus("🎵 Musik joget bunyi 5 detik.");
     else dkAiStatus("⚠️ Musik joget belum termuat.");
   });
+  /* ===== musik galeri: looping, tersimpan di HP, volume bisa diatur ===== */
+  var dkBgm = new Audio(); dkBgm.loop = true; dkBgm.preload = "auto";
+  var dkBgmStopped = false;
+  function dkBgmPlay() {
+    if (!DK.galleryMusic) return;
+    dkBgmStopped = false;
+    if (dkDanceAudio) dkDanceAudio.pause();
+    var pr = dkBgm.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  }
+  function dkBgmLoad(blob) {
+    if (DK.galleryMusic) URL.revokeObjectURL(DK.galleryMusic);
+    DK.galleryMusic = URL.createObjectURL(blob);
+    dkBgm.src = DK.galleryMusic;
+    dkBgm.volume = dkVolMusik;
+  }
+  function dkBgmStore(mode, fn) {
+    try {
+      var rq = indexedDB.open("dukun_musik", 1);
+      rq.onupgradeneeded = function () { rq.result.createObjectStore("f"); };
+      rq.onsuccess = function () {
+        var tx = rq.result.transaction("f", mode);
+        fn(tx.objectStore("f"));
+        tx.oncomplete = function () { rq.result.close(); };
+      };
+    } catch (e) {}
+  }
+  function dkSlider(id, key, def, apply) {
+    var el = dkEl(id), v = def;
+    try { var saved = localStorage.getItem(key); if (saved !== null) v = +saved; } catch (e) {}
+    function set(n) {
+      el.value = n; dkEl(id + "Txt").textContent = n + "%"; apply(n / 100);
+      try { localStorage.setItem(key, n); } catch (e) {}
+    }
+    el.addEventListener("input", function () { set(+el.value); });
+    set(v);
+  }
+  dkSlider("volMusik", "dk_vol_musik", 60, function (v) {
+    dkVolMusik = v; dkBgm.volume = v; if (dkDanceAudio) dkDanceAudio.volume = v;
+  });
+  dkSlider("volSuara", "dk_vol_suara", 100, function (v) { window.DK_VOL_SUARA = v; });
   dkEl("musicFile").addEventListener("change", function (ev) {
     var f = ev.target.files && ev.target.files[0];
     if (!f) return;
-    if (DK.galleryMusic) URL.revokeObjectURL(DK.galleryMusic);
-    DK.galleryMusic = URL.createObjectURL(f);
-    dkAiStatus("🎵 Musik galeri dipilih, joget berikutnya pakai musik ini.");
+    dkBgmLoad(f); dkBgmPlay();
+    dkBgmStore("readwrite", function (st) { st.put(f, "lagu"); });
+    dkAiStatus("🎵 Lagu galeri diputar berulang: " + f.name);
   });
+  dkBgm.addEventListener("error", function () {
+    if (DK.galleryMusic) dkAiStatus("⚠️ Format lagu ini tidak bisa diputar, coba file MP3.");
+  });
+  dkEl("btnBgm").addEventListener("click", function () {
+    if (!DK.galleryMusic) { dkAiStatus("⚠️ Pilih lagu dari galeri dulu."); return; }
+    if (dkBgm.paused) dkBgmPlay(); else { dkBgm.pause(); dkBgmStopped = true; }
+  });
+  dkEl("btnBgmDel").addEventListener("click", function () {
+    dkBgm.pause(); dkBgm.removeAttribute("src"); dkBgm.load();
+    if (DK.galleryMusic) URL.revokeObjectURL(DK.galleryMusic);
+    DK.galleryMusic = null; dkEl("musicFile").value = "";
+    dkBgmStore("readwrite", function (st) { st.delete("lagu"); });
+    dkAiStatus("🎵 Lagu galeri dihapus, joget pakai musik bawaan.");
+  });
+  dkBgmStore("readonly", function (st) {
+    var rq = st.get("lagu");
+    rq.onsuccess = function () { if (rq.result && !DK.galleryMusic) dkBgmLoad(rq.result); };
+  });
+  /* browser baru mau bunyi setelah layar disentuh */
+  document.addEventListener("click", function (e) {
+    if (e.target && e.target.id === "btnBgm") return;
+    if (DK.galleryMusic && dkBgm.paused && !dkBgmStopped) dkBgmPlay();
+  });
+  window.__bgm = dkBgm;
   dkEl("btnEuler").addEventListener("click", dkEulerConnect);
   dkEl("btnEulerOff").addEventListener("click", function () {
     DK.eulerGen++;
