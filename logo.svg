@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<rect width="512" height="512" fill="#1b1440"/><circle cx="256" cy="232" r="190" fill="#4c2a9a"/>
+<g stroke="#171233" stroke-width="10" stroke-linejoin="round">
+<circle cx="256" cy="88" r="52" fill="#b9b4cc"/><path d="M198 60L330 108" stroke="#c8303c" stroke-width="14" stroke-linecap="round"/>
+<circle cx="256" cy="238" r="132" fill="#f4f4f6"/>
+<path d="M124 236C118 130 190 100 256 108C322 100 394 130 388 236C350 162 300 150 256 156C212 150 162 162 124 236Z" fill="#cfcadf"/>
+<circle cx="120" cy="290" r="28" fill="none" stroke="#f2b93b" stroke-width="14"/><circle cx="392" cy="290" r="28" fill="none" stroke="#f2b93b" stroke-width="14"/>
+<ellipse cx="208" cy="228" rx="15" ry="24" fill="#171233"/><ellipse cx="304" cy="228" rx="15" ry="24" fill="#171233"/>
+<path d="M208 282Q256 278 304 282Q298 340 256 340Q214 340 208 282Z" fill="#8c1f30"/></g>
+<circle cx="214" cy="218" r="5" fill="#fff"/><circle cx="310" cy="218" r="5" fill="#fff"/>
+<ellipse cx="172" cy="272" rx="22" ry="13" fill="#ff9fb0"/><ellipse cx="340" cy="272" rx="22" ry="13" fill="#ff9fb0"/>
+<text x="256" y="452" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="76" fill="#ffd75e" stroke="#171233" stroke-width="10" paint-order="stroke">DUKUN</text></svg>
