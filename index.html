@@ -428,9 +428,10 @@
   <div style="font-size:13px;color:#a79fd1;font-weight:700;margin-top:8px">Geser nada lalu lepas untuk dengar tesnya. Pilihan suara dan nada tersimpan otomatis di Chrome/APK ini; peserta tetap beda nada tiap orang di sekitar nada pilihan.</div>
   
   </div>
-  <div class="step">Suara Nenek (Gemini)</div>
+  <div hidden><div class="step">Suara Nenek (Gemini)</div>
   <div class="status" id="reyStatus">Pakai kunci Gemini di atas. Tanpa kunci atau kuota habis: suara HP.</div>
   <div class="row"><button id="btnReyTes" type="button">🔊 Tes Suara Nenek</button></div>
+  </div>
   <div class="step">2 · Kode Euler — tempel kode, lalu Sambungkan Euler</div>
   <label>Kode Euler (kecil, tersamar, jangan tampil ke penonton)</label>
   <input type="password" id="eulerCode" placeholder="Tempel kode Euler, lalu Sambungkan" autocomplete="off">
@@ -7952,7 +7953,7 @@ window.HEAD_SPRITES = {
     try { return JSON.parse(localStorage.getItem("dk_gemini_keys") || "[]"); }
     catch (e) { return []; }
   }
-  function dkReyShouldUse() { return dkReyKeys().length > 0; }
+  function dkReyShouldUse() { return false; } /* selalu suara HP, biar satu suara terus */
   function dkReyDb(mode, fn, gagal) {
     try {
       var rq = indexedDB.open("dukun_suara", 1);
