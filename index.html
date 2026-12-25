@@ -294,6 +294,8 @@
   .live-exit { display:none; }
   body.live .live-exit { display:block; position:absolute; right:0; top:0; width:64px; height:64px; z-index:8; }
   @media (prefers-reduced-motion: reduce) { .bubble .caret { animation: none; } }
+  .joget-btn { display:none; position:absolute; right:12px; bottom:76px; z-index:9; border:3px solid #fff; border-radius:999px; padding:12px 20px; font:900 17px/1 system-ui,sans-serif; color:#fff; background:linear-gradient(135deg,#ec4899,#7c3aed); box-shadow:0 4px 16px rgba(0,0,0,.45); }
+  body.live .joget-btn { display:block; }
 </style>
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="manifest" href="manifest.json" />
@@ -347,6 +349,7 @@
       <div class="dance-fx" id="danceFx"></div>
       <div class="gift-toast" id="giftToast"></div>
       <div class="expel-banner" id="expelBanner">USIR PAKAI SIHIR!<small>KOMENTAR DITOLAK</small></div>
+      <button class="joget-btn" id="btnJogetLive" type="button">💃 JOGET</button>
       <div class="live-exit" id="liveExit" title="Keluar Mode Live"></div>
       <button class="panel-btn" id="panelBtn" type="button">⚙️ PANEL KONTROL</button>
       <div class="gift-banner" id="giftBanner">GUCI 100!<small>PESERTA KESURUPAN!</small></div>
@@ -399,7 +402,7 @@
     <button id="btnTesApi" type="button">🔌 Tes API Konek</button>
   </div>
   <div class="status" id="aiStatus">🤖 AI siap. Komentar penonton otomatis terkirim ke Gemini, jawaban siap sebelum peserta duduk.</div>
-  <label>Komentar penonton otomatis masuk sini &amp; terkirim ke Gemini</label>
+  <div hidden><label>Komentar penonton otomatis masuk sini &amp; terkirim ke Gemini</label>
   <input type="text" id="aiQuestion" placeholder="Ketik tes masalah, contoh: dompetku selalu kosong">
   <div class="row">
     <button class="teal" id="btnTesAi" type="button">🤖 Kirim Tes ke Gemini</button>
@@ -424,58 +427,10 @@
   <button id="btnResetPitch" type="button" style="width:100%;margin-top:10px">↺ Reset Nada Dukun &amp; Peserta</button>
   <div style="font-size:13px;color:#a79fd1;font-weight:700;margin-top:8px">Geser nada lalu lepas untuk dengar tesnya. Pilihan suara dan nada tersimpan otomatis di Chrome/APK ini; peserta tetap beda nada tiap orang di sekitar nada pilihan.</div>
   
-  <div class="step">🧪 UJI COBA Reysuara — model suara Gemini (file terpisah, game utama tidak berubah)</div>
-  <div class="status" id="reyStatus">🧪 Reysuara siap. Pakai kunci Gemini di atas; gagal/kuota habis balik suara HP biar tidak bisu.</div>
-  <label for="reyMode">Mode suara uji coba</label>
-  <select id="reyMode">
-    <option value="rey-fallback" selected>Reysuara Gemini, gagal balik suara HP (disarankan)</option>
-    <option value="rey">Reysuara Gemini saja</option>
-    <option value="hp">Suara HP/Chrome saja (lama)</option>
-  </select>
-  <label for="reyModel">Model TTS Reysuara</label>
-  <select id="reyModel">
-    <option value="gemini-3.8-flash-lite-tts" selected>gemini-3.8-flash-lite-tts (ringan)</option>
-    <option value="gemini-3.8-flash-tts">gemini-3.8-flash-tts</option>
-    <option value="gemini-3.1-flash-tts-preview">gemini-3.1-flash-tts-preview (lama)</option>
-  </select>
-  <label for="reyVoiceDukun">Model suara Dukun (14 perempuan)</label>
-  <select id="reyVoiceDukun"><option value="Kore">Kore · Tegas</option><option value="Zephyr">Zephyr · Cerah</option><option value="Aoede">Aoede · Santai</option><option value="Leda">Leda · Muda</option><option value="Autonoe">Autonoe · Cerah</option><option value="Callirrhoe">Callirrhoe · Santai</option><option value="Laomedeia">Laomedeia · Ceria</option><option value="Pulcherrima">Pulcherrima · Lugas</option><option value="Erinome">Erinome · Jernih</option><option value="Despina">Despina · Halus</option><option value="Achernar">Achernar · Lembut</option><option value="Vindemiatrix">Vindemiatrix · Lembut</option><option value="Sulafat">Sulafat · Hangat</option><option value="Gacrux" selected>Gacrux · Dewasa</option><option value="__clone__">Suaraku · ID klon dukun di bawah</option></select>
-  <label for="reyVoicePeserta">Model suara Peserta (16 laki-laki)</label>
-  <select id="reyVoicePeserta"><option value="__random__" selected>Acak beda tiap orang</option><option value="Puck">Puck · Ceria</option><option value="Charon">Charon · Informatif</option><option value="Fenrir">Fenrir · Bersemangat</option><option value="Orus">Orus · Tegas</option><option value="Alnilam">Alnilam · Tegas</option><option value="Achird">Achird · Ramah</option><option value="Zubenelgenubi">Zubenelgenubi · Kasual</option><option value="Umbriel">Umbriel · Santai</option><option value="Sadachbia">Sadachbia · Hidup</option><option value="Sadaltager">Sadaltager · Berwawasan</option><option value="Rasalgethi">Rasalgethi · Informatif</option><option value="Iapetus">Iapetus · Jernih</option><option value="Algieba">Algieba · Halus</option><option value="Schedar">Schedar · Stabil</option><option value="Enceladus">Enceladus · Berdesah</option><option value="Algenib">Algenib · Serak</option><option value="__clone__">Suaraku · ID klon peserta di bawah</option></select>
-  <label for="reyStyleDukun">Gaya bicara Dukun</label>
-  <select id="reyStyleDukun">
-    <option value="elderly Indonesian grandmother shaman, warm, funny, slightly sarcastic, natural and expressive" selected>Nenek dukun hangat, lucu, sarkas dikit</option>
-    <option value="warm and gentle elderly Indonesian grandmother, natural">Nenek lembut hangat</option>
-    <option value="firm, wise, slightly mysterious Indonesian shaman grandmother">Tegas bijak misterius</option>
-    <option value="energetic and cheerful elderly Indonesian woman">Semangat ceria</option>
-    <option value="calm and soothing elderly Indonesian woman">Tenang menenangkan</option>
-  </select>
-  <label for="reyStylePeserta">Gaya bicara Peserta</label>
-  <select id="reyStylePeserta">
-    <option value="natural Indonesian man speaking casually, expressive" selected>Cowok natural santai</option>
-    <option value="young Indonesian man, energetic and cheerful">Cowok muda semangat</option>
-    <option value="calm Indonesian man, friendly and relaxed">Cowok tenang ramah</option>
-    <option value="serious Indonesian man, like a news anchor">Serius seperti berita</option>
-    <option value="warm Indonesian man, like telling a story">Hangat bercerita</option>
-  </select>
-  <label for="reySpeed">Kecepatan Reysuara</label>
-  <select id="reySpeed">
-    <option value="very-slow">Sangat lambat</option>
-    <option value="slow">Lambat</option>
-    <option value="normal" selected>Normal</option>
-    <option value="fast">Cepat</option>
-    <option value="very-fast">Sangat cepat</option>
-  </select>
-  <label for="reyCloneDukun">ID suara klon Dukun (opsional, voice_...)</label>
-  <input type="text" id="reyCloneDukun" placeholder="voice_... (kosong = pakai model di atas)" autocomplete="off">
-  <label for="reyClonePeserta">ID suara klon Peserta (opsional, voice_...)</label>
-  <input type="text" id="reyClonePeserta" placeholder="voice_... (kosong = pakai model di atas)" autocomplete="off">
-  <div class="row">
-    <button id="btnReyTesDukun" type="button">▶ Tes Reysuara Dukun</button>
-    <button id="btnReyTesPeserta" type="button">▶ Tes Reysuara Peserta</button>
   </div>
-  <button id="btnReyTesDua" type="button" style="width:100%;margin-top:10px">🔊 Tes Dua Suara Reysuara</button>
-  <div style="font-size:13px;color:#a79fd1;font-weight:700;margin-top:8px">Catatan uji: suara Gemini dibuat dulu baru bunyi, jadi ada jeda sebentar; kalimat sama disimpan cache biar hemat kuota. Nada slider di atas hanya untuk suara HP. Pilihan Reysuara tersimpan terpisah di file uji ini.</div>
+  <div class="step">Suara Nenek (Gemini)</div>
+  <div class="status" id="reyStatus">Pakai kunci Gemini di atas. Tanpa kunci atau kuota habis: suara HP.</div>
+  <div class="row"><button id="btnReyTes" type="button">🔊 Tes Suara Nenek</button></div>
   <div class="step">2 · Kode Euler — tempel kode, lalu Sambungkan Euler</div>
   <label>Kode Euler (kecil, tersamar, jangan tampil ke penonton)</label>
   <input type="password" id="eulerCode" placeholder="Tempel kode Euler, lalu Sambungkan" autocomplete="off">
@@ -500,7 +455,7 @@
   <label>Volume suara dukun: <b id="volSuaraTxt">100%</b></label>
   <input type="range" id="volSuara" min="0" max="100" value="100" style="width:100%">
   <div class="row">
-    <button id="btnTesMusik" type="button">🎵 Tes Musik Joget 5 Detik</button>
+    <button id="btnTesMusik" type="button" hidden>🎵 Tes Musik Joget 5 Detik</button>
     <button class="gold" id="btnLive2" type="button">▶ Mode Live</button>
   </div>
   <div class="status">Gift: 🌹 1 Prioritas · 💿 10 Joget heboh · patungan Segel Jin 100/100 monster masuk guci. Monster halaman by vinish.dev, CC BY 4.0.</div>
@@ -7983,61 +7938,34 @@ window.HEAD_SPRITES = {
   var DK_REY_FEMALE = ["Kore","Zephyr","Aoede","Leda","Autonoe","Callirrhoe",
     "Laomedeia","Pulcherrima","Erinome","Despina","Achernar","Vindemiatrix",
     "Sulafat","Gacrux"];
-  var DK_REY_MALE = ["Puck","Charon","Fenrir","Orus","Alnilam","Achird",
-    "Zubenelgenubi","Umbriel","Sadachbia","Sadaltager","Rasalgethi",
-    "Iapetus","Algieba","Schedar","Enceladus","Algenib"];
-  var dkReyState = { audio: null, abort: null, cache: {}, cacheOrder: [],
-    success: 0, fallback: 0, errors: 0, lastVoice: "", lastModel: "",
-    lastError: "", keysOverride: null, fetchOverride: null, mock: false };
+  /* Suara nenek: SATU suara Gemini, hemat kuota.
+     - hanya nenek yang pakai Gemini (komentar penonton cukup teks)
+     - kalimat tetap dibuat sekali lalu disimpan di HP
+     - jawaban dibuatkan suaranya selagi penonton masih antre */
+  var DK_REY_VOICE = "Gacrux", DK_REY_MODEL = "gemini-3.8-flash-lite-tts";
+  var DK_REY_STYLE = "elderly Indonesian grandmother shaman, warm, funny, slightly sarcastic, natural and expressive";
+  var dkReyState = { audio: null, cache: {}, down: {} };
+  var DK_REY_TETAP = ["Sini, naik ke teras!", "APA MASALAHMU?", "Sudah, turun pelan-pelan ya."];
   function dkReyEl(id) { return document.getElementById(id); }
-  function dkReyLoad(k, d) {
-    try { var v = localStorage.getItem("dk_rey_trial_" + k);
-      return v === null ? d : v; } catch (e) { return d; }
-  }
-  function dkReyStore(k, v) {
-    try { localStorage.setItem("dk_rey_trial_" + k, v); } catch (e) {}
-  }
-  function dkReyStatus(msg) {
-    var el = dkReyEl("reyStatus"); if (el) el.textContent = msg;
-  }
-  function dkReyMode() {
-    var el = dkReyEl("reyMode");
-    return el ? el.value : dkReyLoad("mode", "rey-fallback");
-  }
-  function dkReyShouldUse() { return dkReyMode() !== "hp"; }
+  function dkReyStatus(msg) { var el = dkReyEl("reyStatus"); if (el) el.textContent = msg; }
   function dkReyKeys() {
-    if (dkReyState.keysOverride) return dkReyState.keysOverride.slice();
     try { return JSON.parse(localStorage.getItem("dk_gemini_keys") || "[]"); }
     catch (e) { return []; }
   }
-  function dkReyVoiceFor(line, profile) {
-    var who = profile.who;
-    var sel = dkReyEl(who === "dukun" ? "reyVoiceDukun" : "reyVoicePeserta");
-    var v = sel ? sel.value : (who === "dukun" ? "Gacrux" : "__random__");
-    if (v === "__random__")
-      return DK_REY_MALE[dkVoiceHash(line.seed || line.name) % DK_REY_MALE.length];
-    if (v === "__clone__") {
-      var inp = dkReyEl(who === "dukun" ? "reyCloneDukun" : "reyClonePeserta");
-      return inp ? inp.value.trim() : "";
-    }
-    return v;
-  }
-  function dkReyStyleFor(who) {
-    var sel = dkReyEl(who === "dukun" ? "reyStyleDukun" : "reyStylePeserta");
-    var style = sel ? sel.value : "";
-    var sp = dkReyEl("reySpeed") ? dkReyEl("reySpeed").value : "normal";
-    var en = { "very-slow": "speaking very slowly", "slow": "speaking slowly",
-      "normal": "", "fast": "speaking rapidly",
-      "very-fast": "speaking very rapidly" }[sp] || "";
-    var idn = { "very-slow": "sangat lambat", "slow": "lambat", "normal": "",
-      "fast": "cepat", "very-fast": "sangat cepat" }[sp] || "";
-    return { en: [style, en].filter(Boolean).join(", "), idSpeed: idn };
+  function dkReyShouldUse() { return dkReyKeys().length > 0; }
+  function dkReyDb(mode, fn, gagal) {
+    try {
+      var rq = indexedDB.open("dukun_suara", 1);
+      rq.onupgradeneeded = function () { rq.result.createObjectStore("s"); };
+      rq.onerror = gagal || null;
+      rq.onsuccess = function () {
+        var tx = rq.result.transaction("s", mode);
+        fn(tx.objectStore("s"));
+        tx.oncomplete = function () { rq.result.close(); };
+      };
+    } catch (e) { if (gagal) gagal(); }
   }
   function dkReyStop() {
-    if (dkReyState.abort) {
-      try { dkReyState.abort.abort(); } catch (e) {}
-      dkReyState.abort = null;
-    }
     if (dkReyState.audio) {
       try { dkReyState.audio.pause(); } catch (e) {}
     }
@@ -8074,78 +8002,7 @@ window.HEAD_SPRITES = {
     v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true);
     v.setUint16(34, 16, true); w(36, "data");
     v.setUint32(40, pcm.length, true);
-    return URL.createObjectURL(new Blob([h, pcm], { type: "audio/wav" }));
-  }
-  async function dkReyFetchAudio(text, voice, model, style, deadline) {
-    var keys = dkReyKeys();
-    if (!keys.length) throw new Error("belum ada kunci Gemini di panel");
-    if (!voice) throw new Error("ID suara klon kosong, isi voice_... dulu");
-    if (/^voice(key)?_/.test(voice) && /gemini-(2\.5|3\.1)/.test(model))
-      model = "gemini-3.8-flash-tts";
-    var legacy = /gemini-(2\.5|3\.1)/.test(model), body;
-    if (legacy) {
-      body = { contents: [{ parts: [{ text:
-        "Bacakan dalam Bahasa Indonesia, natural" +
-        (style.idSpeed ? ", kecepatan bicara " + style.idSpeed : "") +
-        ":\n" + text }] }],
-        generationConfig: { responseModalities: ["AUDIO"],
-          speechConfig: { voiceConfig:
-            { prebuiltVoiceConfig: { voiceName: voice } } } } };
-    } else {
-      var part = { text: text };
-      if (style.en) part.speech_metadata = { style: style.en };
-      body = { contents: [{ role: "user", parts: [part] }],
-        generationConfig: { responseModalities: ["AUDIO"],
-          speechConfig: { voiceConfig: { voice: voice } } } };
-    }
-    var lastErr = null;
-    for (var i = 0; i < keys.length; i++) {
-      var remain = deadline - Date.now();
-      if (remain <= 0) break;
-      var ctrl = ("AbortController" in window) ? new AbortController() : null;
-      dkReyState.abort = ctrl;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); },
-        Math.min(15000, remain)) : null;
-      try {
-        var doFetch = dkReyState.fetchOverride || window.fetch.bind(window);
-        var r = await doFetch(
-          "https://generativelanguage.googleapis.com/v1beta/models/" +
-          encodeURIComponent(model) + ":generateContent",
-          { method: "POST",
-            headers: { "Content-Type": "application/json",
-                       "x-goog-api-key": keys[i] },
-            body: JSON.stringify(body),
-            signal: ctrl ? ctrl.signal : undefined });
-        var j = await r.json().catch(function () { return {}; });
-        if (timer) clearTimeout(timer);
-        if (r.ok) {
-          var parts = j.candidates && j.candidates[0] &&
-            j.candidates[0].content && j.candidates[0].content.parts || [];
-          var inline = null;
-          for (var q = 0; q < parts.length; q++)
-            if (parts[q].inlineData) { inline = parts[q].inlineData; break; }
-          if (inline && inline.data) {
-            var dec = dkReyDecode(inline.data, inline.mimeType);
-            return { url: dkReyWavUrl(dec.pcm, dec.rate), model: model };
-          }
-          lastErr = new Error("Gemini tidak memberi audio");
-        } else {
-          var msg = (j.error && j.error.message) || ("HTTP " + r.status);
-          lastErr = new Error(r.status === 429
-            ? "kuota TTS kunci " + (i + 1) + " habis (429)"
-            : "Gemini TTS " + r.status + ": " + String(msg).slice(0, 110));
-          if (r.status === 400 && /voice/i.test(msg)) break;
-        }
-      } catch (e) {
-        if (timer) clearTimeout(timer);
-        if (e && e.name === "AbortError" && Date.now() < deadline - 500)
-          throw e; /* dibatalkan ucapan baru, bukan gagal kuota */
-        lastErr = new Error(e && e.name === "AbortError"
-          ? "Reysuara kelamaan, balik suara HP"
-          : "tidak bisa terhubung ke Gemini TTS");
-      }
-    }
-    throw lastErr || new Error("Reysuara gagal");
+    return new Blob([h, pcm], { type: "audio/wav" });
   }
   function dkReyScaleCues(mine, durMs) {
     if (!isFinite(durMs) || durMs < 400 || !mine.total) return;
@@ -8153,193 +8010,88 @@ window.HEAD_SPRITES = {
     mine.cues.forEach(function (c) { c.start *= f; c.dur *= f; });
     mine.total = durMs;
   }
-  async function dkReySpeak(line, profile, mine) {
-    var voice = dkReyVoiceFor(line, profile);
-    var modelEl = dkReyEl("reyModel");
-    var model = modelEl ? modelEl.value : "gemini-3.8-flash-lite-tts";
-    var style = dkReyStyleFor(profile.who);
-    mine.reyPending = true; mine.ttsStarted = true; mine.ttsDone = false;
-    mine.reyVoice = voice; mine.reyModel = model;
-    dkReyState.lastVoice = voice; dkReyState.lastModel = model;
-    dkReyStatus("⏳ Reysuara membuat suara " +
-      (profile.who === "dukun" ? "Dukun" : "Peserta") + " · " +
-      (voice || "?") + " · " + model + " …");
-    var cacheKey = [model, voice, style.en, style.idSpeed, line.text].join("|");
-    try {
-      var url = dkReyState.cache[cacheKey];
-      if (!url) {
-        var got = await dkReyFetchAudio(line.text, voice, model, style,
-          Date.now() + 20000);
-        if (talk !== mine) return;
-        url = got.url; mine.reyModel = got.model;
-        dkReyState.lastModel = got.model;
-        dkReyState.cache[cacheKey] = url;
-        dkReyState.cacheOrder.push(cacheKey);
-        while (dkReyState.cacheOrder.length > 40) {
-          var old = dkReyState.cacheOrder.shift();
-          if (dkReyState.cache[old]) URL.revokeObjectURL(dkReyState.cache[old]);
-          delete dkReyState.cache[old];
+  async function dkReyMinta(text) {
+    var keys = dkReyKeys(), lastErr = null;
+    for (var i = 0; i < keys.length; i++) {
+      if (Date.now() < (dkReyState.down[keys[i]] || 0)) continue;
+      try {
+        var r = await dkFetchTimeout(
+          "https://generativelanguage.googleapis.com/v1beta/models/" + DK_REY_MODEL + ":generateContent",
+          { method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": keys[i] },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: text, speech_metadata: { style: DK_REY_STYLE } }] }],
+              generationConfig: { responseModalities: ["AUDIO"],
+                speechConfig: { voiceConfig: { voice: DK_REY_VOICE } } } }) }, 12000);
+        if (!r.ok) {
+          if (r.status === 429) dkReyState.down[keys[i]] = Date.now() + 60000;
+          throw new Error(r.status === 429 ? "kuota suara habis (429)" : "Gemini suara error " + r.status);
         }
+        var j = await r.json();
+        var parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
+        for (var q = 0; q < parts.length; q++) {
+          var d = parts[q].inlineData;
+          if (d && d.data) { var au = dkReyDecode(d.data, d.mimeType); return dkReyWavUrl(au.pcm, au.rate); }
+        }
+        throw new Error("Gemini tidak memberi audio");
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error("kuota suara habis, coba lagi sebentar");
+  }
+  /* satu teks = satu permintaan, walau dipanggil dua kali */
+  function dkReyGet(text) {
+    if (dkReyState.cache[text]) return dkReyState.cache[text];
+    var tetap = DK_REY_TETAP.indexOf(text) >= 0 || DK_CANNED.indexOf(text) >= 0;
+    var pr = new Promise(function (ok, gagal) {
+      function buat() {
+        dkReyMinta(text).then(function (blob) {
+          if (tetap) dkReyDb("readwrite", function (st) { st.put(blob, DK_REY_VOICE + "|" + text); });
+          ok(URL.createObjectURL(blob));
+        }, gagal);
       }
+      if (!tetap) return buat();
+      dkReyDb("readonly", function (st) {
+        var rq = st.get(DK_REY_VOICE + "|" + text);
+        rq.onsuccess = function () { if (rq.result) ok(URL.createObjectURL(rq.result)); else buat(); };
+      }, buat);
+    });
+    dkReyState.cache[text] = pr;
+    pr.catch(function () { delete dkReyState.cache[text]; });
+    return pr;
+  }
+  async function dkReySpeak(line, profile, mine) {
+    mine.reyPending = true; mine.ttsStarted = true; mine.ttsDone = false;
+    try {
+      var url = await Promise.race([dkReyGet(line.text), new Promise(function (_, no) {
+        setTimeout(function () { no(new Error("suara Gemini kelamaan")); }, 6000);
+      })]);
       if (talk !== mine) return;
       var audio = dkReyState.audio || new Audio();
       dkReyState.audio = audio;
       audio.src = url;
+      audio.volume = typeof window.DK_VOL_SUARA === "number" ? window.DK_VOL_SUARA : 1;
       mine.reyPending = false;
       var started = false;
-      audio.onloadedmetadata = function () {
-        if (talk === mine) dkReyScaleCues(mine, audio.duration * 1000);
-      };
+      audio.onloadedmetadata = function () { if (talk === mine) dkReyScaleCues(mine, audio.duration * 1000); };
       audio.onplay = function () {
         if (talk !== mine || started) return;
         started = true; mine.reyPlayed = true;
         mine.startAt = performance.now(); mine.shownMax = 0;
-        dkBubbleWho(false); bubbleText.textContent = "";
-        dkReyState.success++;
-        ttsVoiceName = "Reysuara " + voice + " · " + mine.reyModel;
-        dkReyStatus("✅ Reysuara bunyi: " +
-          (profile.who === "dukun" ? "Dukun" : "Peserta") + " · " + voice +
-          " · " + mine.reyModel);
+        bubbleText.textContent = "";
+        dkReyStatus("✅ Suara Gemini bunyi");
       };
-      audio.onended = function () {
-        if (talk !== mine) return;
-        mine.ttsDone = true; finishTalk();
-      };
-      audio.onerror = function () {
-        if (talk !== mine || mine.reyPlayed) return;
-        dkReyFail(line, profile, mine, new Error("audio Reysuara gagal diputar"));
-      };
+      audio.onended = function () { if (talk !== mine) return; mine.ttsDone = true; finishTalk(); };
       await audio.play();
     } catch (e) {
-      if (talk !== mine) return;
-      if (e && e.name === "AbortError") return;
-      dkReyFail(line, profile, mine, e);
-    }
-  }
-  function dkReyFail(line, profile, mine, e) {
-    mine.reyPending = false;
-    dkReyState.errors++;
-    dkReyState.lastError = String(e && e.message || e);
-    if (dkReyMode() === "rey-fallback") {
-      dkReyState.fallback++;
-      dkReyStatus("⚠️ Reysuara gagal (" + dkReyState.lastError +
-        "). Balik suara HP biar tidak bisu.");
+      if (talk !== mine || (e && e.name === "AbortError")) return;
+      mine.reyPending = false;
+      dkReyStatus("⚠️ " + (e && e.message || e) + ". Sementara pakai suara HP.");
       dkHpSpeak(line, profile, mine);
-    } else {
-      dkReyStatus("⚠️ Reysuara gagal (" + dkReyState.lastError + ").");
-      mine.ttsDone = true;
-      mine.startAt = performance.now() - mine.total + 160;
     }
   }
-  function dkReySaveSettings() {
-    [["mode","reyMode"],["model","reyModel"],["voiceDukun","reyVoiceDukun"],
-     ["voicePeserta","reyVoicePeserta"],["styleDukun","reyStyleDukun"],
-     ["stylePeserta","reyStylePeserta"],["speed","reySpeed"],
-     ["cloneDukun","reyCloneDukun"],["clonePeserta","reyClonePeserta"]
-    ].forEach(function (pair) {
-      var el = dkReyEl(pair[1]); if (el) dkReyStore(pair[0], el.value);
-    });
-  }
-  function dkReyInit() {
-    [["mode","reyMode"],["model","reyModel"],["voiceDukun","reyVoiceDukun"],
-     ["voicePeserta","reyVoicePeserta"],["styleDukun","reyStyleDukun"],
-     ["stylePeserta","reyStylePeserta"],["speed","reySpeed"],
-     ["cloneDukun","reyCloneDukun"],["clonePeserta","reyClonePeserta"]
-    ].forEach(function (pair) {
-      var el = dkReyEl(pair[1]); if (!el) return;
-      var saved = dkReyLoad(pair[0], "");
-      if (saved) {
-        if (el.tagName === "SELECT") {
-          for (var i = 0; i < el.options.length; i++)
-            if (el.options[i].value === saved) { el.value = saved; break; }
-        } else el.value = saved;
-      }
-      el.addEventListener("change", function () {
-        dkReySaveSettings();
-        dkReyStatus("🧪 Pilihan Reysuara tersimpan: " + dkReyMode() +
-          " · " + (dkReyEl("reyModel") || {}).value);
-      });
-    });
-    var bd = dkReyEl("btnReyTesDukun"), bp = dkReyEl("btnReyTesPeserta"),
-        b2 = dkReyEl("btnReyTesDua");
-    if (bd) bd.addEventListener("click", function () {
-      speak({ text: "Sini Nak, duduk yang rapi. APA MASALAHMU?",
-              expr: "senang", sfx: "bell" }, false);
-    });
-    if (bp) bp.addEventListener("click", function () {
-      speak({ text: "Nek, dompetku kosong terus padahal baru gajian.",
-              who: "peserta", name: "Peserta Tes", seed: "peserta-tes",
-              sfx: "whoosh" }, false);
-    });
-    if (b2) b2.addEventListener("click", function () {
-      speak({ text: "Sini Nak, duduk yang rapi. APA MASALAHMU?",
-              expr: "senang", sfx: "bell",
-        onDone: function () {
-          speak({ text: "Nek, dompetku kosong terus padahal baru gajian.",
-                  who: "peserta", name: "Peserta Tes", seed: "peserta-tes",
-                  sfx: "whoosh",
-            onDone: function () {
-              speak({ text: "Dompet kosong itu bukan kutukan, itu jajanmu yang rajin. Sisihkan dulu sebelum jajan!",
-                      expr: "senang", sfx: "chime" }, false);
-            } }, false);
-        } }, false);
-    });
-    if (/reytest/.test(location.hash)) setTimeout(dkReyMockTest, 900);
-    else if (/reypanel/.test(location.hash)) {
-      var p = dkReyEl("panel"); if (p) p.classList.add("open");
-      setTimeout(function () {
-        var el = dkReyEl("reyStatus");
-        if (el) el.scrollIntoView({ block: "center" });
-      }, 350);
-    }
-  }
-  /* Tes otomatis tanpa kunci/kuota asli: fetch Gemini ditiru, audio PCM
-     0,3 detik. Hanya jalan lewat hash #reytest atau __dukun.reyMockTest. */
-  function dkReyMockTest() {
-    dkReyState.mock = true;
-    dkReyState.keysOverride = ["kunci-tes-tidak-asli"];
-    var calls = [];
-    dkReyState.fetchOverride = function (url, opt) {
-      var body = JSON.parse(opt.body);
-      var voice = body.generationConfig.speechConfig.voiceConfig.voice ||
-        body.generationConfig.speechConfig.voiceConfig
-          .prebuiltVoiceConfig.voiceName;
-      calls.push(voice);
-      var rate = 24000, n = Math.floor(rate * 0.3), pcm = new Uint8Array(n * 2);
-      var dv = new DataView(pcm.buffer);
-      for (var i = 0; i < n; i++)
-        dv.setInt16(i * 2, Math.sin(i / rate * Math.PI * 2 * 440) * 6000, true);
-      var bin = "";
-      for (var j = 0; j < pcm.length; j += 8192)
-        bin += String.fromCharCode.apply(null, pcm.subarray(j, j + 8192));
-      return Promise.resolve({ ok: true, status: 200, json: function () {
-        return Promise.resolve({ candidates: [{ content: { parts: [
-          { inlineData: { data: btoa(bin), mimeType: "audio/L16;rate=24000" } }
-        ] } }] });
-      } });
-    };
-    var p = dkReyEl("panel"); if (p) p.classList.add("open");
-    speak({ text: "Sini Nak, duduk yang rapi. APA MASALAHMU?",
-            expr: "senang", sfx: "bell",
-      onDone: function () {
-        speak({ text: "Nek, dompetku kosong terus padahal baru gajian.",
-                who: "peserta", name: "Peserta Tes", seed: "peserta-tes",
-                sfx: "whoosh",
-          onDone: function () {
-            var ok = calls.length === 2 && dkReyState.success >= 2;
-            dkReyStatus((ok ? "✅ REYTEST OK" : "⚠️ REYTEST GAGAL") +
-              " · suara terpanggil: " + calls.join(", ") +
-              " · sukses " + dkReyState.success +
-              " · fallback " + dkReyState.fallback);
-            document.body.dataset.reytest = ok ? "ok" : "fail";
-            document.title = "REYTEST " + (ok ? "OK" : "FAIL") +
-              " " + calls.join(",");
-            var el = dkReyEl("reyStatus");
-            if (el) el.scrollIntoView({ block: "center" });
-          } }, false);
-      } }, false);
-  }
-  dkReyInit();
+  dkReyEl("btnReyTes").addEventListener("click", function () {
+    speak({ text: "Sini Nak, duduk yang rapi. APA MASALAHMU?", expr: "senang", sfx: "bell" }, false);
+  });
 
   function speak(line, autoNext) {
     /* ucapan baru menggantikan yang lama lewat QUEUE_FLUSH di native;
@@ -8360,7 +8112,7 @@ window.HEAD_SPRITES = {
     heroMouthFade = profile.who === "peserta" ? 1 : 0;
     drawMouth("tutup", 0); drawMouth("tutup", 0, "peserta");
     bubbleText.dataset.full = line.text;
-    dkBubbleWho(false); bubbleText.textContent = "";
+    bubbleText.textContent = "";
     caret.style.display = "inline-block";
 
     if (!soundOn) {  /* visual saja, suara lama dimatikan */
@@ -8370,13 +8122,17 @@ window.HEAD_SPRITES = {
       return;
     }
     var mine0 = talk;
-    if (dkReyShouldUse()) { dkReySpeak(line, profile, mine0); return; }
+    if (dkReyShouldUse()) {
+      if (line.who === "peserta") dkHpSpeak(line, profile, mine0); /* peserta: suara HP, hemat kuota */
+      else dkReySpeak(line, profile, mine0);
+      return;
+    }
     dkHpSpeak(line, profile, mine0);
   }
   function dkHpSpeak(line, profile, mine0) {
     mine0.reyPending = false; mine0.shownMax = 0;
     mine0.startAt = performance.now() + 60;
-    dkBubbleWho(false); bubbleText.textContent = "";
+    bubbleText.textContent = "";
     if (hasNativeTts()) {
       ttsVoiceName = profile.label + " bawaan HP";
       mine0.ttsId = "dk-" + (++ttsSeq);
@@ -8561,19 +8317,6 @@ window.HEAD_SPRITES = {
   window.__dukun.giftGuci = triggerGuciGift;
   window.__dukun.speak = speak;
   window.__dukun.voiceProfile = dkVoiceProfile;
-  window.__dukun.reyTrial = function () {
-    return { mode: dkReyMode(),
-      model: dkReyEl("reyModel") ? dkReyEl("reyModel").value : "",
-      dukunVoice: dkReyEl("reyVoiceDukun") ? dkReyEl("reyVoiceDukun").value : "",
-      pesertaVoice: dkReyEl("reyVoicePeserta") ? dkReyEl("reyVoicePeserta").value : "",
-      femaleCount: DK_REY_FEMALE.length, maleCount: DK_REY_MALE.length,
-      success: dkReyState.success, fallback: dkReyState.fallback,
-      errors: dkReyState.errors, lastVoice: dkReyState.lastVoice,
-      lastModel: dkReyState.lastModel, lastError: dkReyState.lastError,
-      cacheSize: Object.keys(dkReyState.cache).length,
-      status: dkReyEl("reyStatus") ? dkReyEl("reyStatus").textContent : "" };
-  };
-  window.__dukun.reyMockTest = dkReyMockTest;
   window.__dukun.pitchSettings = function () {
     return { dukun: dkPitchSettings.dukun, peserta: dkPitchSettings.peserta,
              dukunProfile: dkVoiceProfile({ who: "dukun" }).pitch,
@@ -9311,6 +9054,7 @@ window.HEAD_SPRITES = {
         if (!ans) throw new Error("empty");
         p.answer = ans; p.aiState = "done"; p.aiSource = "gemini";
         DK.aiCache[cacheKey] = { text: ans, at: Date.now() };
+        if (dkReyShouldUse()) dkReyGet(ans).catch(function () {});
         dkAiStatus("✅ GEMINI MENJAWAB untuk " + p.name + ": " + ans);
       })
       .catch(function (e) {
@@ -9376,8 +9120,7 @@ window.HEAD_SPRITES = {
   function dkPlayDanceMusic(seconds) {
     try {
       if (!dkDanceAudio) { dkDanceAudio = new Audio(); dkDanceAudio.preload = "auto"; }
-      /* lagu galeri sudah punya pemutar sendiri yang looping */
-      if (DK.galleryMusic) { dkBgmPlay(); return true; }
+      if (DK.galleryMusic) dkBgm.pause(); /* lagu galeri mengalah selama joget */
       var src = null;
       if (!src && window.JOGET_MUSIK && window.JOGET_MUSIK.length) {
         var idx = Math.floor(Math.random() * window.JOGET_MUSIK.length);
@@ -9388,11 +9131,16 @@ window.HEAD_SPRITES = {
       dkDanceAudio.src = src; dkDanceAudio.volume = dkVolMusik; dkDanceAudio.loop = true;
       var pr = dkDanceAudio.play();
       if (pr && pr.catch) pr.catch(function () {});
-      if (seconds) setTimeout(function () {
-        if (Date.now() >= DK.danceUntil) { dkDanceAudio.pause(); }
-      }, seconds * 1000);
+      clearTimeout(dkDanceStop); /* joget diperpanjang: batalkan pengatur lama */
+      if (seconds) dkDanceStop = setTimeout(dkDanceMusicOff, (seconds + (dkDanceBusy() ? 20 : 0)) * 1000);
       return true;
     } catch (e) { return false; }
+  }
+  var dkDanceStop = null;
+  function dkDanceMusicOff() {
+    clearTimeout(dkDanceStop);
+    if (dkDanceAudio) dkDanceAudio.pause();
+    if (DK.galleryMusic && !dkBgmStopped) dkBgmPlay();
   }
   function dkDanceFxSpawn() {
     var fx = dkEl("danceFx"); if (!fx) return;
@@ -9614,6 +9362,7 @@ window.HEAD_SPRITES = {
   }
   function dkEndDance() {
     DK.danceUntil = 0; DK.danceEndedAt = clockT; DK.dancePhase = "";
+    dkDanceMusicOff();
     danceTable.visible = false; danceRadio.visible = false;
     danceNotes.forEach(function (note) { note.visible = false; });
     if (DK.danceActors) { /* pastikan semua persis balik titik semula */
@@ -10193,10 +9942,9 @@ window.HEAD_SPRITES = {
       dkQueuePill();
     }
     if (dkGuciBusy()) DK.guciWasBusy = true;
-    if (dkDanceBusy()) {
-      if (clockT >= DK.danceUntil) dkEndDance();
-      DK.prevT = ht; return;
-    }
+    /* waktu joget habis: tutup jogetnya supaya karakter jalan lagi */
+    if (DK.danceUntil && clockT >= DK.danceUntil) dkEndDance();
+    if (dkDanceBusy()) { DK.prevT = ht; return; }
     if (dkUpdateExpelGame()) { DK.prevT = ht; return; }
     if (DK.dancePending && !talking && DK.seatedStep === 0 && !dkGuciBusy()) {
       var dn = DK.dancePending; DK.dancePending = null;
@@ -10221,7 +9969,7 @@ window.HEAD_SPRITES = {
       dkQueuePill();
     }
     if (dkCrossed(DK.prevT, ht, 2.7) && DK.current) {
-      speak({ text: dkSpokenName(DK.current.name) + "! Sini, naik ke teras!", expr: "senang", sfx: "bell" }, false);
+      speak({ text: dkReyShouldUse() ? "Sini, naik ke teras!" : dkSpokenName(DK.current.name) + "! Sini, naik ke teras!", expr: "senang", sfx: "bell" }, false);
     }
     if (dkCrossed(DK.prevT, ht, 14.6) && DK.current && DK.seatedStep === 0) {
       DK.seatedStep = 1; DK.seatedAt = clockT; DK.seatedRealAt = performance.now();
@@ -10681,6 +10429,12 @@ window.HEAD_SPRITES = {
   dkEl("btnLive").addEventListener("click", function () { dkLive(true); });
   dkEl("btnLive2").addEventListener("click", function () { dkLive(true); });
   dkEl("liveExit").addEventListener("click", function () { dkLive(false); });
+  dkEl("btnJogetLive").addEventListener("click", function () {
+    if (dkDanceBusy() || DK.dancePending) return;
+    if (talking || DK.seatedStep > 0 || dkGuciBusy()) {
+      DK.dancePending = "Nenek"; dkToast("💃 Joget sebentar lagi!", "Selesaikan ramalan dulu", 1800);
+    } else dkStartDance("Nenek");
+  });
   dkEl("btnTesKomen").addEventListener("click", function () {
     DK.testN++;
     dkOnComment("Penonton Tes " + DK.testN, "Nek, dompetku kosong terus gimana dong", "", "tes-" + DK.testN);
@@ -10908,8 +10662,9 @@ window.HEAD_SPRITES = {
   /* browser baru mau bunyi setelah layar disentuh */
   document.addEventListener("click", function (e) {
     if (e.target && e.target.id === "btnBgm") return;
-    if (DK.galleryMusic && dkBgm.paused && !dkBgmStopped) dkBgmPlay();
+    if (DK.galleryMusic && dkBgm.paused && !dkBgmStopped && !dkDanceBusy()) dkBgmPlay();
   });
+  setInterval(function () { dkBgm.volume = talking ? dkVolMusik * 0.3 : dkVolMusik; }, 200);
   window.__bgm = dkBgm;
   dkEl("btnEuler").addEventListener("click", dkEulerConnect);
   dkEl("btnEulerOff").addEventListener("click", function () {
